@@ -1,0 +1,6 @@
+feature,chi2,p_value,cramers_v
+Gender,13.86561,0.0002,0.037
+Income_Category,12.83226,0.025,0.0356
+Education_Level,12.51121,0.05149,0.03515
+Marital_Status,6.0561,0.10891,0.02445
+Card_Category,2.23423,0.52524,0.01485
