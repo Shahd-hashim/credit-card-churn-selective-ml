@@ -1,0 +1,3 @@
+outlier_capping,cv_pr_auc_mean,test_pr_auc,test_precision,test_recall,test_f1
+train-fold IQR capping,0.94,0.9461,0.7738,0.9262,0.8431
+uncapped,0.94,0.9348,0.7698,0.9262,0.8408
