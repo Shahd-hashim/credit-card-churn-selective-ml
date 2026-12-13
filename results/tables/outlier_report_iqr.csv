@@ -1,0 +1,8 @@
+column,lower,upper,n_outliers,pct,skew
+Customer_Age,24.5,68.5,2,0.02,-0.034
+Credit_Limit,-10213.75,23836.25,984,9.72,1.667
+Avg_Open_To_Buy,-11477.25,22660.75,963,9.51,1.662
+Total_Amt_Chng_Q4_Q1,0.289,1.201,396,3.91,1.732
+Total_Trans_Amt,-1722.75,8619.25,896,8.85,2.041
+Total_Trans_Ct,-9.0,135.0,2,0.02,0.154
+Total_Ct_Chng_Q4_Q1,0.228,1.172,394,3.89,2.064

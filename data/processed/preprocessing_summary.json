@@ -1,0 +1,53 @@
+{
+  "raw_shape": [
+    10127,
+    21
+  ],
+  "cleaned_shape": [
+    10127,
+    20
+  ],
+  "train_shape": [
+    8101,
+    31
+  ],
+  "test_shape": [
+    2026,
+    31
+  ],
+  "dropped_for_correlation": [
+    "Avg_Open_To_Buy"
+  ],
+  "caps_fitted_on_train": {
+    "Customer_Age": [
+      24.5,
+      68.5
+    ],
+    "Credit_Limit": [
+      -10054.5,
+      23589.5
+    ],
+    "Avg_Open_To_Buy": [
+      -11302.5,
+      22381.5
+    ],
+    "Total_Amt_Chng_Q4_Q1": [
+      0.28650000000000003,
+      1.2025
+    ],
+    "Total_Trans_Amt": [
+      -1764.0,
+      8644.0
+    ],
+    "Total_Trans_Ct": [
+      -9.0,
+      135.0
+    ],
+    "Total_Ct_Chng_Q4_Q1": [
+      0.22549999999999998,
+      1.1735
+    ]
+  },
+  "train_churn_rate": 0.1607208986544871,
+  "test_churn_rate": 0.16041461006910168
+}
