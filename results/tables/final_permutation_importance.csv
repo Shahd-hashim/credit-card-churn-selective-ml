@@ -1,0 +1,35 @@
+,importance
+Total_Trans_Ct,0.27262
+Total_Trans_Amt,0.09928
+Avg_Trans_Value,0.08058
+Total_Amt_Chng_Q4_Q1,0.03336
+Total_Revolving_Bal,0.01814
+Total_Ct_Chng_Q4_Q1,0.01508
+Total_Relationship_Count,0.01369
+Customer_Age,0.01367
+Months_Inactive_12_mon,0.01023
+Contacts_Count_12_mon,0.00635
+Trans_Ct_per_Product,0.00594
+Spend_to_Limit,0.00464
+Months_on_book,0.00343
+Credit_Limit,0.00205
+Marital_Status_Married,0.00158
+Avg_Utilization_Ratio,0.0014
+Income_Category_$60K - $80K,0.00057
+Education_Level_High School,0.00014
+Education_Level_Post-Graduate,0.00012
+Income_Category_$40K - $60K,0.00011
+Gender_M,4e-05
+Marital_Status_Unknown,2e-05
+Education_Level_Unknown,1e-05
+Card_Category_Silver,0.0
+Card_Category_Gold,0.0
+Card_Category_Platinum,0.0
+Income_Category_Unknown,0.0
+Income_Category_$80K - $120K,-0.0
+Income_Category_Less than $40K,-3e-05
+Education_Level_Uneducated,-0.0001
+Education_Level_Doctorate,-0.00012
+Education_Level_Graduate,-0.00025
+Marital_Status_Single,-0.00047
+Dependent_count,-0.00092
