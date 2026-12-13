@@ -1,0 +1,4 @@
+column,unknown_count,unknown_pct,churn_rate_unknown,churn_rate_known
+Education_Level,1519,15.0,0.1685,0.1593
+Marital_Status,749,7.4,0.1722,0.1597
+Income_Category,1112,10.98,0.1682,0.1597

@@ -1,0 +1,24 @@
+feature,category,churn_rate
+Gender,F,0.1736
+Gender,M,0.1462
+Education_Level,Doctorate,0.2106
+Education_Level,Post-Graduate,0.1783
+Education_Level,Unknown,0.1685
+Education_Level,Uneducated,0.1594
+Education_Level,Graduate,0.1557
+Education_Level,College,0.152
+Education_Level,High School,0.152
+Marital_Status,Unknown,0.1722
+Marital_Status,Single,0.1694
+Marital_Status,Divorced,0.1618
+Marital_Status,Married,0.1513
+Income_Category,$120K +,0.1733
+Income_Category,Less than $40K,0.1719
+Income_Category,Unknown,0.1682
+Income_Category,$80K - $120K,0.1577
+Income_Category,$40K - $60K,0.1514
+Income_Category,$60K - $80K,0.1348
+Card_Category,Platinum,0.25
+Card_Category,Gold,0.181
+Card_Category,Blue,0.161
+Card_Category,Silver,0.1477
