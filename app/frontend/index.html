@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit-Card Customer Churn Prediction</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Credit-Card Customer Churn Predictor</h1>
+        <p class="subtitle">
+          FastAPI + Calibrated XGBoost Demo (<code>models/final_model.joblib</code>)
+        </p>
+      </div>
+      <div class="header-actions">
+        <div class="api-config">
+          <label for="apiBaseUrl">API URL</label>
+          <input id="apiBaseUrl" type="url" value="http://127.0.0.1:8000" />
+        </div>
+        <div class="status-row">
+          <span id="healthBadge" class="badge badge-loading">Checking backend...</span>
+          <a id="docsLink" href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer" class="docs-link">
+            API Docs (/docs)
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="card mode-card">
+      <div class="mode-bar" role="tablist" aria-label="Prediction mode">
+        <button type="button" id="modeStandardBtn" class="mode-btn active" role="tab" aria-selected="true" data-mode="standard">
+          Standard Churn Prediction (XGBoost)
+        </button>
+        <button type="button" id="modeSelectiveBtn" class="mode-btn" role="tab" aria-selected="false" data-mode="selective">
+          Selective Prediction (Research Gap)
+        </button>
+      </div>
+      <p id="modeDescription" class="mode-desc">
+        Full-feature inference using the calibrated XGBoost model (<code>POST /predict</code>).
+      </p>
+    </section>
+
+    <section class="card presets-card">
+      <div class="presets-header">
+        <h2>Example Customer Profiles</h2>
+        <span class="hint">Load a realistic record from the BankChurners test split</span>
+      </div>
+      <div class="preset-buttons">
+        <button type="button" class="btn btn-secondary" data-preset="low">Low-Risk Existing Customer</button>
+        <button type="button" class="btn btn-secondary" data-preset="high">High-Risk Attrited Customer</button>
+        <button type="button" class="btn btn-secondary" data-preset="borderline">Borderline Customer</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <form id="churnForm" class="card form-card" novalidate>
+        <h2>Customer Features</h2>
+
+        <fieldset id="selectivePanel" class="selective-panel hidden">
+          <legend>Simulate Missing Behavioral Feature Groups (Selective Pilot)</legend>
+          <p class="hint">
+            Select unavailable feature groups to test whether the dependency-aware selective policy
+            <strong>Accepts</strong> the prediction or <strong>Defers</strong> to human review.
+          </p>
+          <div class="group-checks">
+            <label class="group-check">
+              <input type="checkbox" name="missing_group" value="transaction_activity" />
+              <span>
+                <strong>Transaction Activity</strong>
+                <small>Masks Trans Amt, Trans Ct, Q4/Q1 Ratios &amp; derived ratios (High irrecoverable loss ~0.61)</small>
+              </span>
+            </label>
+            <label class="group-check">
+              <input type="checkbox" name="missing_group" value="engagement" />
+              <span>
+                <strong>Customer Engagement</strong>
+                <small>Masks Inactive Months, Contacts Count, Relationship Count (Low loss ~0.038)</small>
+              </span>
+            </label>
+            <label class="group-check">
+              <input type="checkbox" name="missing_group" value="credit_utilization" />
+              <span>
+                <strong>Credit Utilization</strong>
+                <small>Masks Credit Limit, Revolving Bal, Utilization &amp; Open-To-Buy (Low loss ~0.014)</small>
+              </span>
+            </label>
+            <label class="group-check">
+              <input type="checkbox" name="missing_group" value="available_credit_field_only" />
+              <span>
+                <strong>Available Credit Field Only (<code>Avg_Open_To_Buy</code>)</strong>
+                <small>Derived from Limit &minus; Balance; ~99.4% recoverable (Loss ~0.000)</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Demographics</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="Customer_Age">Customer Age (18–100)</label>
+              <input id="Customer_Age" name="Customer_Age" type="number" step="1" required />
+            </div>
+            <div class="field">
+              <label for="Gender">Gender</label>
+              <select id="Gender" name="Gender">
+                <option value="M">M</option>
+                <option value="F">F</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="Dependent_count">Dependent Count (0–20)</label>
+              <input id="Dependent_count" name="Dependent_count" type="number" step="1" required />
+            </div>
+            <div class="field">
+              <label for="Education_Level">Education Level</label>
+              <select id="Education_Level" name="Education_Level">
+                <option value="College">College</option>
+                <option value="Doctorate">Doctorate</option>
+                <option value="Graduate">Graduate</option>
+                <option value="High School">High School</option>
+                <option value="Post-Graduate">Post-Graduate</option>
+                <option value="Uneducated">Uneducated</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="Marital_Status">Marital Status</label>
+              <select id="Marital_Status" name="Marital_Status">
+                <option value="Divorced">Divorced</option>
+                <option value="Married">Married</option>
+                <option value="Single">Single</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="Income_Category">Income Category</label>
+              <select id="Income_Category" name="Income_Category">
+                <option value="Less than $40K">Less than $40K</option>
+                <option value="$40K - $60K">$40K - $60K</option>
+                <option value="$60K - $80K">$60K - $80K</option>
+                <option value="$80K - $120K">$80K - $120K</option>
+                <option value="$120K +">$120K +</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Account &amp; Credit</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="Card_Category">Card Category</label>
+              <select id="Card_Category" name="Card_Category">
+                <option value="Blue">Blue</option>
+                <option value="Silver">Silver</option>
+                <option value="Gold">Gold</option>
+                <option value="Platinum">Platinum</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="Months_on_book">Months on Book (1–120)</label>
+              <input id="Months_on_book" name="Months_on_book" type="number" step="1" required />
+            </div>
+            <div class="field">
+              <label for="Total_Relationship_Count">Total Relationship Count (1–20)</label>
+              <input id="Total_Relationship_Count" name="Total_Relationship_Count" type="number" step="1" required />
+            </div>
+            <div class="field">
+              <label for="Months_Inactive_12_mon">Months Inactive (12 mo, 0–12)</label>
+              <input id="Months_Inactive_12_mon" name="Months_Inactive_12_mon" type="number" step="1" required />
+            </div>
+            <div class="field">
+              <label for="Contacts_Count_12_mon">Contacts Count (12 mo, 0–20)</label>
+              <input id="Contacts_Count_12_mon" name="Contacts_Count_12_mon" type="number" step="1" required />
+            </div>
+            <div class="field">
+              <label for="Credit_Limit">Credit Limit (&gt; 0)</label>
+              <input id="Credit_Limit" name="Credit_Limit" type="number" step="any" required />
+            </div>
+            <div class="field">
+              <label for="Total_Revolving_Bal">Total Revolving Balance (&ge; 0)</label>
+              <input id="Total_Revolving_Bal" name="Total_Revolving_Bal" type="number" step="any" required />
+            </div>
+            <div class="field">
+              <label for="Avg_Utilization_Ratio">Avg Utilization Ratio (0.0–1.0)</label>
+              <input id="Avg_Utilization_Ratio" name="Avg_Utilization_Ratio" type="number" step="0.001" required />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Transaction Activity (Last 12 Months)</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="Total_Trans_Amt">Total Transaction Amount (&ge; 0)</label>
+              <input id="Total_Trans_Amt" name="Total_Trans_Amt" type="number" step="any" required />
+            </div>
+            <div class="field">
+              <label for="Total_Trans_Ct">Total Transaction Count (&ge; 1)</label>
+              <input id="Total_Trans_Ct" name="Total_Trans_Ct" type="number" step="1" required />
+            </div>
+            <div class="field">
+              <label for="Total_Amt_Chng_Q4_Q1">Amount Change Q4/Q1 (&ge; 0)</label>
+              <input id="Total_Amt_Chng_Q4_Q1" name="Total_Amt_Chng_Q4_Q1" type="number" step="0.001" required />
+            </div>
+            <div class="field">
+              <label for="Total_Ct_Chng_Q4_Q1">Count Change Q4/Q1 (&ge; 0)</label>
+              <input id="Total_Ct_Chng_Q4_Q1" name="Total_Ct_Chng_Q4_Q1" type="number" step="0.001" required />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button id="predictBtn" type="submit" class="btn btn-primary">Predict Churn</button>
+          <button id="resetBtn" type="button" class="btn btn-outline">Reset Default</button>
+        </div>
+      </form>
+
+      <aside class="card result-card">
+        <h2>Prediction Result</h2>
+
+        <div id="resultPlaceholder" class="placeholder">
+          Enter customer attributes or choose a preset profile, then click <strong>Predict Churn</strong>.
+        </div>
+
+        <div id="errorBox" class="error-box hidden" role="alert">
+          <strong id="errorTitle">Request Error</strong>
+          <ul id="errorList"></ul>
+        </div>
+
+        <div id="resultContent" class="result-content hidden">
+          <div id="classBanner" class="class-banner">
+            <span class="class-label">Predicted Class</span>
+            <strong id="predictedClass">—</strong>
+          </div>
+
+          <dl class="metrics">
+            <div class="metric-item">
+              <dt>Calibrated Churn Probability</dt>
+              <dd id="churnProbability">—</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Prediction Confidence</dt>
+              <dd id="confidenceValue">—</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Decision Threshold</dt>
+              <dd id="thresholdValue">—</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Risk Level</dt>
+              <dd id="riskLevel">—</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div id="selectiveResultContent" class="result-content hidden">
+          <div id="selectiveBanner" class="class-banner">
+            <span id="selectiveDecisionTag" class="class-label">Decision</span>
+            <strong id="selectivePredictedClass">—</strong>
+          </div>
+
+          <p id="selectiveReason" class="selective-reason"></p>
+
+          <dl class="metrics">
+            <div class="metric-item">
+              <dt>Dependency Risk Score</dt>
+              <dd id="depRiskScore">—</dd>
+            </div>
+            <div class="metric-item">
+              <dt>80%-Coverage Cutoff</dt>
+              <dd id="depCutoff">—</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Calibrated Churn Probability</dt>
+              <dd id="selChurnProb">—</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Prediction Confidence</dt>
+              <dd id="selConfidence">—</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Model Uncertainty</dt>
+              <dd id="selUncertainty">—</dd>
+            </div>
+          </dl>
+
+          <div id="breakdownWrap" class="breakdown-wrap hidden">
+            <h3>Missing Group Audit</h3>
+            <table class="breakdown-table">
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th>OOF Loss</th>
+                  <th>Recoverability</th>
+                  <th>Irrec. Score</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+
+          <p id="pilotNote" class="pilot-note"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
