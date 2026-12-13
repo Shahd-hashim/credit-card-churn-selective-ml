@@ -50,8 +50,7 @@ Source: [`results/tables/dependency_aware_selective_results.csv`](results/tables
 | `missingness_aware_confidence` | 0.0450 `[0.0358–0.0555]` | 0.3178 | 27.7% | 0.0444 | 0.4240 |
 | `missing_amount` | 0.0888 `[0.0746–0.1030]` | 0.6636 | 81.8% | 0.0730 | 0.8102 |
 | **`dependency_aware`** | **0.0716** `[0.0586–0.0845]` | **0.7184** | **75.1%** | **0.0560** | **0.8480** |
-| `ablation_predictive_benefit_only` | 0.0833 `[0.0709–0.0969]` | 0.6868 | 80.9% | 0.0668 | 0.8386 |
-| `ablation_recoverability_only` | 0.0919 `[0.0777–0.1055]` | 0.6410 | 80.9% | 0.0769 | 0.7886 |
+
 
 ---
 
