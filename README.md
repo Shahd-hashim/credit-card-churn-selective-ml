@@ -111,13 +111,6 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-macOS / Linux:
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
 ### 2. Start the FastAPI backend (Terminal 1)
 
 From the project root:
